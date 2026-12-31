@@ -4,15 +4,16 @@ Sumber: `PRD.md` (v1.1). Target: MVP v1 sesuai PRD.
 Catatan repo: monorepo Turborepo + Bun, `apps/` masih kosong, `packages/` berisi `ui`, `eslint-config`, `typescript-config`. App utama dibuat di `apps/web` (Next.js App Router + Tailwind).
 
 ## Fase 0 — Setup Proyek (1 hari)
-- [ ] T0.1 Buat app Next.js (App Router, TS, Tailwind) di `apps/web`; pastikan masuk workspace Bun/Turbo.
-- [ ] T0.2 Hubungkan config shared: pakai `packages/typescript-config` dan `packages/eslint-config` di `apps/web`.
-- [ ] T0.3 Siapkan struktur folder `apps/web` sesuai PRD (`app/`, `components/public|admin|ui`, `lib/`, `hooks/`, `types/`, `public/`, `middleware.ts`).
-- [ ] T0.4 Tambah env template `.env.example` (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`).
-- [ ] T0.5 Setup Supabase project: buat tabel `products`, `store_settings` (single row id=1), bucket `product-images` & `store-assets`.
-- [ ] T0.6 Terapkan RLS & policy storage sesuai PRD (public read terbatas, write hanya authenticated).
-- [ ] T0.7 Deploy kosong ke Vercel + set env; verifikasi build `bun run build` / `turbo run build` lolos.
+- [x] T0.1 Buat app Next.js (App Router, TS, Tailwind) di `apps/web`; masuk workspace Bun/Turbo.
+- [x] T0.2 Hubungkan config shared: pakai `packages/typescript-config` dan `packages/eslint-config` di `apps/web`.
+- [x] T0.3 Siapkan struktur folder `apps/web` sesuai PRD (`app/`, `components/public|admin|ui`, `lib/`, `hooks/`, `types/`, `public/`, `middleware.ts` guard `/admin`).
+- [x] T0.4 Tambah env template `apps/web/.env.example` (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`).
+- [x] T0.5 SQL siap: `apps/web/supabase/schema.sql` (tabel `products`, `store_settings` id=1, bucket `product-images` & `store-assets`) + panduan `apps/web/supabase/README.md`. **Eksekusi butuh akses Supabase.**
+- [x] T0.6 RLS/policy storage disiapkan di `schema.sql` (publik read terbatas, write authenticated). **Eksekusi butuh akses Supabase.**
+- [ ] T0.7 Deploy kosong ke Vercel + set env; verifikasi build produksi. **Butuh akses Vercel/env production.**
 
 **Selesai bila:** app jalan lokal & di Vercel, Supabase siap, env terdokumentasi.
+**Catatan:** T0.5–T0.6 siap pakai (SQL+README) tapi belum dieksekusi karena tidak ada kredensial Supabase di workspace ini. T0.7 butuh akses Vercel. Kode fondasi: `types/index.ts`, `lib/format.ts`, `lib/constants.ts`, aset favicon/OG/placeholder. `apps/api` (Nest) ada sebagai scaffold di luar PRD — MVP tetap pakai `apps/web` + Supabase.
 
 ## Fase 1 — Halaman Publik / Etalase (3–4 hari)
 - [ ] T1.1 Layout root publik (`app/layout.tsx`): font (Inter/Plus Jakarta Sans), metadata dasar, favicon.
